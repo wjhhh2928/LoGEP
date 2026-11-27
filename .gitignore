@@ -13,4 +13,5 @@
 !/configs/**/*.yaml
 !/docs/*.md
 !/tests/*.py
+!/scripts/download_data.py
 !/.github/workflows/*.yaml

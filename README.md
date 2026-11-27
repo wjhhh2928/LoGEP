@@ -43,6 +43,7 @@ A training run defaults to five outer folds for one dataset and one hyperedge co
 - `logep/` contains data readers, model, losses, nested evaluation, CLI and analysis.
 - `configs/` contains model and dataset settings.
 - `tests/` contains synthetic CPU tests.
+- `scripts/` contains the checksum-verifying benchmark downloader.
 - `docs/` describes data preparation, evaluation and genomic interpretation.
 
 Each fold records its resolved configuration, provenance, split, fit and monitor logs, test predictions, fold metrics, mean expert gates, and local checkpoints. The archive reports PCC, MAE and RMSE per trait. Training memory scales with the sample-by-marker matrix. Read [Installation](docs/installation.md) for tested environment details and [Genomic interpretation](docs/interpretability.md) for soybean14460 attribution and candidate masking.
