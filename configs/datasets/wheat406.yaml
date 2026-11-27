@@ -1,0 +1,6 @@
+dataset: wheat406
+local_archive_rows: 406
+marker_columns: 234219
+trait_columns: 9
+genotype_csv: wheat406_gen.csv
+phenotype_csv: wheat406_phe.csv

@@ -1,0 +1,6 @@
+dataset: soybean14460
+local_archive_rows: 14460
+marker_columns: 39707
+trait_columns: 11
+genotype_csv: soybean14460_gen.csv
+phenotype_csv: soybean14460_phe.csv

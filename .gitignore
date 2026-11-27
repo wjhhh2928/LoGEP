@@ -1,0 +1,16 @@
+
+*
+!*/
+!/.gitignore
+!/pyproject.toml
+!/requirements.txt
+!/environment.yml
+!/README.md
+!/CITATION.cff
+!/CHANGELOG.md
+!/THIRD_PARTY_NOTICES.md
+!/logep/*.py
+!/configs/**/*.yaml
+!/docs/*.md
+!/tests/*.py
+!/.github/workflows/*.yaml

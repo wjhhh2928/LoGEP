@@ -1,0 +1,6 @@
+dataset: maize244
+local_archive_rows: 244
+marker_columns: 308136
+trait_columns: 16
+genotype_csv: maize244_gen.csv
+phenotype_csv: maize244_phe.csv

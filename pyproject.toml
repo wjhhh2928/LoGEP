@@ -1,0 +1,24 @@
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logep"
+version = "0.1.0"
+description = "Multitrait genomic prediction for crop datasets"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.23,<3", "pandas>=1.5,<3", "scikit-learn>=1.2,<2",
+    "torch>=1.12,<3", "xgboost>=2.1,<4", "joblib>=1.2",
+    "PyYAML>=6,<7", "matplotlib>=3.6,<4",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7,<9"]
+
+[project.scripts]
+logep = "logep.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["logep"]

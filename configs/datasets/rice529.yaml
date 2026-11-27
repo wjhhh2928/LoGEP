@@ -1,0 +1,6 @@
+dataset: rice529
+local_archive_rows: 529
+marker_columns: 659573
+trait_columns: 10
+genotype_csv: rice529_gen.csv
+phenotype_csv: rice529_phe.csv

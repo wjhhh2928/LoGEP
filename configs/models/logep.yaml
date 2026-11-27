@@ -1,0 +1,11 @@
+
+seed: 42
+folds: 5
+inner_folds: 5
+monitor_fraction: 0.1
+epochs: 250
+patience: 40
+batch_size: 16
+learning_rate: 0.0004
+hyperedges: 10
+device: auto
