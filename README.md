@@ -52,4 +52,4 @@ Each fold records its resolved configuration, provenance, split, fit and monitor
 
 Cite the archived software version and commit used for an analysis. [CITATION.cff](CITATION.cff) supplies software metadata. Use GitHub Issues after the repository opens.
 
-The software distribution license is pending rights-holder selection. See [Third-party notices](THIRD_PARTY_NOTICES.md).
+LoGEP source code is available under the [MIT License](LICENSE). See [Third-party notices](THIRD_PARTY_NOTICES.md).

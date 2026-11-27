@@ -8,6 +8,7 @@ name = "logep"
 version = "0.1.0"
 description = "Multitrait genomic prediction for crop datasets"
 requires-python = ">=3.10"
+license = {file = "LICENSE"}
 dependencies = [
     "numpy>=1.23,<3", "pandas>=1.5,<3", "scikit-learn>=1.2,<2",
     "torch>=1.12,<3", "xgboost>=2.1,<4", "joblib>=1.2",
