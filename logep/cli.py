@@ -74,7 +74,7 @@ def run(args):
                 for condition in conditions:
                     for he in edges:
                         resolved = dict(cfg, dataset=args.dataset, condition=condition, hyperedges=he,
-                                        mask=mask, positional=args.positional,
+                                        mask=mask, mask_replacement=args.mask_replacement, positional=args.positional,
                                         missing_genotype=args.missing_genotype, missing_rate=rate,
                                         shuffle_snps=order, train_ratio=ratio, experiment=experiment)
                         name = f"{args.dataset}_{experiment}_{condition}_he{he}_r{ratio:g}_m{rate:g}_s{int(order)}"
@@ -107,6 +107,7 @@ def parser():
         cmd.add_argument("--positional", action="store_true")
         cmd.add_argument("--missing-genotype", type=float)
         cmd.add_argument("--mask-file", type=Path)
+        cmd.add_argument("--mask-replacement", choices=("zero", "fit-mode"), default="zero")
         cmd.add_argument("--dry-run", action="store_true")
         conflict = cmd.add_mutually_exclusive_group()
         conflict.add_argument("--resume", action="store_true")

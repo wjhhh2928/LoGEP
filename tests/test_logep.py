@@ -14,7 +14,7 @@ from logep.data import load_data, synthetic
 from logep.losses import DynamicMultiTaskLoss, trait_triplet, triplet_pairs
 from logep.metrics import scores
 from logep.model import LoGEP
-from logep.training import CONDITIONS, DEFAULTS, apply_transform, cross_fit, load_weights, split_indices
+from logep.training import CONDITIONS, DEFAULTS, apply_transform, cross_fit, fit_mask_values, load_weights, split_indices
 
 torch.set_num_threads(1)
 
@@ -94,6 +94,11 @@ def test_mask_and_metrics():
     masked = apply_transform(x, None, [1, 4])
     assert not masked[:, [1, 4]].any()
     assert x.all()
+    fit = np.array([[0., 1.], [2., 1.], [2., 0.]])
+    expected = fit_mask_values(fit, [0, 1], "fit-mode")
+    np.testing.assert_array_equal(expected, [2., 1.])
+    np.testing.assert_array_equal(apply_transform(np.zeros((2, 2)), None, [0, 1], expected),
+                                  np.array([[2., 1.], [2., 1.]]))
     a = np.arange(5.)
     assert scores(a, -a)["pcc"] == pytest.approx(-1)
     assert np.isnan(scores(a, a*0)["pcc"])

@@ -32,7 +32,7 @@ def prepared_inputs(x, cfg, base):
         raise ValueError("Expected the model's original SNP column count and order")
     if cfg["missing_genotype"] is not None:
         x = np.where(x == cfg["missing_genotype"], 0, x)
-    x = apply_transform(np.nan_to_num(x, nan=0.0), base["permutation"], cfg["mask"])
+    x = apply_transform(np.nan_to_num(x, nan=0.0), base["permutation"], cfg["mask"], base["mask_values"])
     estimators = base["estimators"]
     priors = base_predict(estimators, x, len(base["traits"]))
     if estimators:

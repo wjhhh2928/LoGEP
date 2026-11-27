@@ -176,10 +176,20 @@ def base_predict(fitted, x, traits):
     return np.column_stack(ridge), np.column_stack(xgb)
 
 
-def apply_transform(x, permutation, mask):
+def fit_mask_values(xfit, mask, replacement):
+    if replacement == "zero":
+        return np.zeros(len(mask), dtype=xfit.dtype)
+    values = []
+    for idx in mask:
+        dosage, counts = np.unique(xfit[:, idx], return_counts=True)
+        values.append(dosage[counts.argmax()])
+    return np.array(values, dtype=xfit.dtype)
+
+
+def apply_transform(x, permutation, mask, mask_values=0):
     result = x[:, permutation].copy() if permutation is not None else x.copy()
     if mask:
-        result[:, mask] = 0
+        result[:, mask] = mask_values
     return result
 
 
@@ -263,8 +273,10 @@ def _train_fold(data, cfg, fold, fit, monitor, test, dest, cache_dir, origin, st
     permutation = np.random.default_rng(cfg["seed"]).permutation(data.x.shape[1]) if cfg["shuffle_snps"] else None
     mask = cfg["mask"]
     evaluate = np.r_[monitor, test]
-    xfit = apply_transform(data.x[fit], permutation, mask)
-    xeval = apply_transform(data.x[evaluate], permutation, mask)
+    original_fit = data.x[fit]
+    mask_values = fit_mask_values(original_fit, mask, cfg["mask_replacement"])
+    xfit = apply_transform(original_fit, permutation, mask, mask_values)
+    xeval = apply_transform(data.x[evaluate], permutation, mask, mask_values)
     if cfg["missing_rate"]:
         xeval[rng.random(xeval.shape) < cfg["missing_rate"]] = 0
     yfit, yeval = data.y[fit], data.y[evaluate]
@@ -272,7 +284,7 @@ def _train_fold(data, cfg, fold, fit, monitor, test, dest, cache_dir, origin, st
     if flags[0]:
         base_key = signature({"origin": origin, "fit": fit.tolist(), "eval": evaluate.tolist(),
                               "variant": {k: cfg[k] for k in ("seed", "inner_folds", "base_mode",
-                                  "xgb_jobs", "xgb_estimators", "mask", "shuffle_snps", "missing_rate",
+                                  "xgb_jobs", "xgb_estimators", "mask", "mask_replacement", "shuffle_snps", "missing_rate",
                                   "missing_genotype", "positional")}, "fold": fold})
         cache = cache_dir / f"{base_key}.joblib"
         if cache.is_file() and not cfg.get("rebuild_base_cache", False):
@@ -289,7 +301,7 @@ def _train_fold(data, cfg, fold, fit, monitor, test, dest, cache_dir, origin, st
         eval_base = base_predict([], xeval, yfit.shape[1])
     with atomic(dest / "base.joblib") as path:
         joblib.dump({"estimators": estimators, "mean": mean, "scale": scale,
-                     "permutation": permutation, "traits": data.traits, "width": data.x.shape[1],
+                     "permutation": permutation, "mask_values": mask_values, "traits": data.traits, "width": data.x.shape[1],
                      "fingerprint": state_id}, path, compress=1)
     with atomic(dest / "inner_oof.npz") as path, path.open("wb") as handle:
         if flags[0]:

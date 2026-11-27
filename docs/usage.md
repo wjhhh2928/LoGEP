@@ -11,4 +11,4 @@ Use `logep --help` and `logep COMMAND --help` for arguments. The training comman
 - `predict --fold-dir PATH --genotypes NEW.npy --output FILE.csv` takes genotypes in the same SNP order and emits one row per input sample.
 - `attribute --fold-dir PATH --data-root PATH --output FILE.csv` calculates fold attribution for the unperturbed soybean14460 model.
 
-Provide `--positional` only after verifying row order for tables without sample IDs. Use `--mask-file FILE` to replace specific zero-based column indices with zero for fresh training and test prediction. Use directories you control for checkpoint and training artifacts. Local joblib artifacts can execute code when loaded.
+Provide `--positional` only after verifying row order for tables without sample IDs. Use `--mask-file FILE` to replace specific zero-based column indices for fresh training and test prediction. Use --mask-replacement fit-mode to estimate one constant per column on the fit partition. The default constant is zero. Use directories you control for checkpoint and training artifacts. Local joblib artifacts can execute code when loaded.
