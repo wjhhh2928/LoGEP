@@ -36,8 +36,7 @@ DEFAULTS = dict(seed=42, folds=5, inner_folds=5, monitor_fraction=0.1, epochs=25
 CONDITIONS = {
     "base": (False, False, False, False),
     "oof": (True, False, False, False),
-    "local": (True, True, False, False),
-    "global": (True, False, True, False),
+    "oof-hg": (True, True, True, False),
     "full": (True, True, True, True),
 }
 
