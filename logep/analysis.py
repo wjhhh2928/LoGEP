@@ -56,8 +56,8 @@ def _normalise(values):
 
 def attribution(directory, data_root, output):
     cfg, model, base = load_fold(directory)
-    if cfg["dataset"] != "soybean14460" or cfg["shuffle_snps"] or cfg["mask"] or cfg["missing_rate"]:
-        raise ValueError("Attribution requires the unperturbed soybean14460 model")
+    if cfg["shuffle_snps"] or cfg["mask"] or cfg["missing_rate"]:
+        raise ValueError("Attribution requires an unperturbed model without shuffling, masking or missingness")
     if cfg["condition"] != "full" or cfg["base_mode"] != "ridge-xgb":
         raise ValueError("Combined attribution requires the full Ridge and XGBoost ensemble")
     data = load_data(data_root, cfg["dataset"], positional=cfg["positional"],
