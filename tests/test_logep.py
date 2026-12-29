@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 import torch
 import yaml
-
+from logep.analysis import attribution, plot_table, predict, summarize
 from logep.analysis import plot_table, predict, summarize
 from logep.cli import parser, run
 from logep.data import load_data, synthetic
@@ -130,6 +130,9 @@ def test_end_to_end(tmp_path, base_mode):
     assert json.loads(state.read_text())["complete"]
     with pytest.raises(ValueError, match="requires compatible"):
         run(parser().parse_args(["sweep", *args, "--hyperedges", "3", "--epochs", "2", "--resume"]))
+    if base_mode == "ridge-xgb":
+        attribution(fold, root, tmp_path / "attr.csv")
+        assert len(pd.read_csv(tmp_path / "attr.csv")) == 32 * 2
     # A data change invalidates reuse of the same output directory.
     path = root / "synthetic" / "synthetic_phe.csv"
     table = pd.read_csv(path)
