@@ -31,7 +31,6 @@ Prepare paired files as described in [Data preparation](docs/data_preparation.md
 ```bash
 logep train --dataset rice529 --data-root data --positional --hyperedges 10
 logep sweep --dataset rice529 --data-root data --positional --hyperedges 10 11 12 --dry-run
-logep ablate --dataset rice529 --data-root data --positional --experiment component --condition local --fold 1
 logep ablate --dataset soybean14460 --data-root data --positional --experiment snp-order --condition full
 logep ablate --dataset soybean14460 --data-root data --positional --experiment training-ratio --ratios 0.8
 ```
